@@ -84,7 +84,7 @@ JOIN emprestimos e ON c.id_cliente = e.id_cliente
 LIMIT 20;
 ```
 
-Nesse caso, temos o valor do empréstimo e a média do valor para cada região, também auxiliando a pesquisa de qual região tende a procurar mais empréstimo.
+"Nesse caso, temos o valor de cada empréstimo comparado à média de sua região, o que ajuda a identificar clientes com empréstimos bem acima ou abaixo do padrão regional."
 
 **5. Regiões com maior volume total emprestado**
 
