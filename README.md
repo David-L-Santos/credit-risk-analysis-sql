@@ -66,7 +66,8 @@ SELECT c.regiao,
        SUM(e.valor_emprestimo) / (SELECT SUM(valor_emprestimo) FROM emprestimos) * 100 AS percentual_do_total
 FROM clientes c
 JOIN emprestimos e ON c.id_cliente = e.id_cliente
-GROUP BY c.regiao;
+GROUP BY c.regiao
+ORDER BY percentual_do_total DESC
 ```
 
 O resultado mostra a porcentagem do empréstimo para cada região, assim descobrindo qual região concentra a maior quantidade de total emprestado.
@@ -84,7 +85,7 @@ JOIN emprestimos e ON c.id_cliente = e.id_cliente
 LIMIT 20;
 ```
 
-"Nesse caso, temos o valor de cada empréstimo comparado à média de sua região, o que ajuda a identificar clientes com empréstimos bem acima ou abaixo do padrão regional."
+Nesse caso, temos o valor de cada empréstimo comparado à média de sua região, o que ajuda a identificar clientes com empréstimos bem acima ou abaixo do padrão regional.
 
 **5. Regiões com maior volume total emprestado**
 
