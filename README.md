@@ -31,32 +31,25 @@ FROM clientes c
 JOIN emprestimos e ON c.id_cliente = e.id_cliente
 GROUP BY c.regiao
 HAVING percentual_default > 20;
-```
+```c
 
 Isso identifica regiões com uma taxa de inadimplência acima de 20%.
 
 **2. Comparação de risco por faixa de score de crédito**
 
-Score abaixo de 600:
-
 ```sql
-SELECT COUNT(*) AS total_clientes,
-       SUM(e.status_default) / COUNT(*) * 100 AS percentual_default
+SELECT 
+    CASE 
+        WHEN score_credito < 600 THEN 'Alto risco'
+        ELSE 'Baixo risco'
+    END AS categoria_risco,
+    COUNT(*) AS total_clientes,
+    SUM(e.status_default) / COUNT(*) * 100 AS percentual_default
 FROM clientes c
 JOIN emprestimos e ON c.id_cliente = e.id_cliente
-WHERE c.score_credito < 600;
+GROUP BY categoria_risco
+
 ```
-
-Score 600 ou acima:
-
-```sql
-SELECT COUNT(*) AS total_clientes,
-       SUM(e.status_default) / COUNT(*) * 100 AS percentual_default
-FROM clientes c
-JOIN emprestimos e ON c.id_cliente = e.id_cliente
-WHERE c.score_credito >= 600;
-```
-
 Agora fizemos uma comparação de taxa com clientes com score baixo e score alto, também com o total de clientes por grupo.
 
 **3. Participação de cada região no total emprestado**
