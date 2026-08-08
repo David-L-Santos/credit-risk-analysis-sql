@@ -31,8 +31,7 @@ FROM clientes c
 JOIN emprestimos e ON c.id_cliente = e.id_cliente
 GROUP BY c.regiao
 HAVING percentual_default > 20;
-```c
-
+```
 Isso identifica regiões com uma taxa de inadimplência acima de 20%.
 
 **2. Comparação de risco por faixa de score de crédito**
